@@ -1,7 +1,9 @@
 package edu.sst.independentmakersmarketplace.dto;
 
+import edu.sst.independentmakersmarketplace.validation.TrimmedSize;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -9,18 +11,22 @@ import java.util.List;
 
 public record SellerProfileCreateRequest(
         @NotBlank(message = "Shop name is required")
-        @Size(max = 255, message = "Shop name must be at most 255 characters")
+        @TrimmedSize(min = 2, max = 100, message = "Shop name must be between 2 and 100 characters after trimming")
         String shopName,
 
         @NotBlank(message = "Contact email is required")
         @Email(message = "Contact email must be a valid email address")
         @Pattern(regexp = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", message = "Contact email must be a valid email address")
-        @Size(max = 255, message = "Contact email must be at most 255 characters")
+        @Size(max = 254, message = "Contact email must be at most 254 characters")
         String email,
 
-        @Size(max = 2000, message = "Description must be at most 2000 characters")
+        @NotBlank(message = "Description is required")
+        @TrimmedSize(min = 5, max = 1000, message = "Description must be between 5 and 1000 characters after trimming")
         String description,
 
-        List<String> categories
+        @NotNull(message = "Categories array is required")
+        @Size(max = 10, message = "Categories must contain at most 10 items")
+        List<@NotBlank(message = "Category must not be blank")
+                @TrimmedSize(min = 1, max = 40, message = "Each category must be between 1 and 40 characters after trimming") String> categories
 ) {
 }
