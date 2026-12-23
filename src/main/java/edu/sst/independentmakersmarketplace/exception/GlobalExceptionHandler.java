@@ -127,8 +127,9 @@ public class GlobalExceptionHandler {
         if (ex instanceof HttpMessageNotReadableException) {
             message = "Malformed JSON request body";
         } else if (ex instanceof MethodArgumentTypeMismatchException mismatch) {
-            String expected = mismatch.getRequiredType() != null
-                    ? mismatch.getRequiredType().getSimpleName()
+            Class<?> requiredType = mismatch.getRequiredType();
+            String expected = requiredType != null
+                    ? requiredType.getSimpleName()
                     : "expected type";
             String detail = "Must be a valid " + expected;
             errors.put(mismatch.getName(), detail);
